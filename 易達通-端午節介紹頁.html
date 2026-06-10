@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>易達通網路通訊集團｜協助企業海外佈局好夥伴</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --green-dark:   #1b3d2a;
+    --green-mid:    #2d6a4f;
+    --green-light:  #52a07a;
+    --gold-deep:    #8a6318;
+    --gold:         #c9952a;
+    --gold-light:   #e8c05a;
+    --gold-pale:    #f5e9c4;
+    --red-deep:     #7a1a1a;
+    --red:          #a82828;
+    --cream:        #faf6ec;
+    --text-dark:    #1c1209;
+    --text-mid:     #3a2e1e;
+    --text-muted:   #6b5a3e;
+  }
+
+  body {
+    font-family: "Microsoft JhengHei", "Noto Serif TC", serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── 頂部裝飾條 ── */
+  .top-band {
+    height: 6px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--green-dark) 0px, var(--green-dark) 24px,
+      var(--gold) 24px, var(--gold) 32px,
+      var(--red-deep) 32px, var(--red-deep) 56px,
+      var(--gold) 56px, var(--gold) 64px
+    );
+  }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    background: var(--green-dark);
+    padding: 72px 40px 80px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  /* 竹葉 SVG 裝飾（左右） */
+  .bamboo-left, .bamboo-right {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 160px;
+    opacity: .45;
+    pointer-events: none;
+  }
+  .bamboo-left  { left: -20px; }
+  .bamboo-right { right: -20px; transform: scaleX(-1); }
+
+  /* 底部菱形分隔 */
+  .hero::after {
+    content: "";
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 48px;
+    background: var(--cream);
+    clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1.5px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 13px;
+    letter-spacing: 4px;
+    padding: 5px 20px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .hero-badge::before,
+  .hero-badge::after {
+    content: "◆";
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 10px;
+  }
+  .hero-badge::before { left: -14px; }
+  .hero-badge::after  { right: -14px; }
+
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 6px;
+    line-height: 1.25;
+    text-shadow: 0 2px 16px rgba(0,0,0,.4);
+  }
+  .hero h1 span { color: var(--gold-light); }
+
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 22px auto;
+    max-width: 360px;
+  }
+  .hero-divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .hero-divider-icon { color: var(--gold); font-size: 18px; }
+
+  .hero-tagline {
+    font-size: clamp(15px, 2.2vw, 20px);
+    color: var(--gold-pale);
+    letter-spacing: 3px;
+    margin-bottom: 36px;
+  }
+
+  .hero-dragon {
+    position: absolute;
+    bottom: 48px; right: 40px;
+    opacity: .12;
+    width: 220px;
+  }
+
+  /* ── 節氣標語帶 ── */
+  .festival-strip {
+    background: var(--gold-pale);
+    border-top: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    text-align: center;
+    padding: 14px 24px;
+    letter-spacing: 5px;
+    font-size: 14px;
+    color: var(--gold-deep);
+    font-weight: 700;
+  }
+
+  /* ── 核心業務 ── */
+  .section { padding: 64px 40px; max-width: 1100px; margin: 0 auto; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 52px;
+  }
+  .section-header h2 {
+    font-size: 28px;
+    color: var(--green-dark);
+    letter-spacing: 4px;
+    font-weight: 900;
+  }
+  .section-header .subtitle {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+  }
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 14px 0 0;
+  }
+  .ornament-line {
+    width: 60px; height: 1.5px;
+    background: var(--gold);
+  }
+  .ornament-dot {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid #ddd4b8;
+    border-top: 4px solid var(--green-mid);
+    border-radius: 2px;
+    padding: 36px 28px 32px;
+    position: relative;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(27,61,42,.12);
+  }
+
+  /* 角落裝飾 */
+  .card::before, .card::after {
+    content: "";
+    position: absolute;
+    width: 18px; height: 18px;
+    border-color: var(--gold);
+    border-style: solid;
+  }
+  .card::before { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
+  .card::after  { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
+
+  .card-icon {
+    width: 56px; height: 56px;
+    background: var(--green-dark);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+  .card-icon svg { width: 28px; height: 28px; fill: none; stroke: var(--gold-light); stroke-width: 1.8; }
+
+  .card h3 {
+    font-size: 19px;
+    color: var(--green-dark);
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.9;
+    letter-spacing: .5px;
+  }
+
+  .card-num {
+    position: absolute;
+    top: 28px; right: 28px;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--green-dark);
+    opacity: .06;
+    letter-spacing: -2px;
+    font-family: "Arial Black", sans-serif;
+  }
+
+  /* ── 關於我們 ── */
+  .about-wrap {
+    background: var(--green-dark);
+    padding: 72px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  @media (max-width: 720px) {
+    .about-inner { grid-template-columns: 1fr; gap: 36px; }
+  }
+  .about-text h2 {
+    font-size: 26px;
+    color: var(--gold-light);
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    font-weight: 900;
+  }
+  .about-text p {
+    font-size: 15px;
+    color: #c8d8cc;
+    line-height: 2;
+    letter-spacing: .8px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .stat-box {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(201,149,42,.3);
+    border-radius: 2px;
+    padding: 22px 20px;
+    text-align: center;
+  }
+  .stat-box .num {
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--gold-light);
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+  .stat-box .label {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #8ab89a;
+    letter-spacing: 2px;
+  }
+
+  /* 背景竹節紋 */
+  .about-wrap::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent 0px, transparent 38px,
+      rgba(255,255,255,.03) 38px, rgba(255,255,255,.03) 40px
+    );
+    pointer-events: none;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    text-align: center;
+    padding: 72px 40px;
+    background: var(--gold-pale);
+    border-top: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+  }
+  .cta-section h2 {
+    font-size: 24px;
+    color: var(--green-dark);
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+    font-weight: 900;
+  }
+  .cta-section p {
+    color: var(--text-muted);
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    margin-bottom: 32px;
+  }
+  .btn {
+    display: inline-block;
+    background: var(--green-dark);
+    color: var(--gold-light);
+    padding: 14px 42px;
+    font-size: 15px;
+    letter-spacing: 3px;
+    border: 1.5px solid var(--green-mid);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s;
+    font-family: inherit;
+    font-weight: 700;
+  }
+  .btn:hover { background: var(--green-mid); }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--text-dark);
+    color: #7a8c7e;
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    line-height: 2;
+  }
+  footer strong { color: var(--gold); }
+
+  /* 底部裝飾條 */
+  .bottom-band {
+    height: 6px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--gold) 0px, var(--gold) 8px,
+      var(--green-dark) 8px, var(--green-dark) 32px,
+      var(--gold) 32px, var(--gold) 40px,
+      var(--red-deep) 40px, var(--red-deep) 64px
+    );
+  }
+
+  /* ── 艾草掛飾動畫 ── */
+  @keyframes sway {
+    0%,100% { transform: rotate(-3deg); }
+    50%      { transform: rotate(3deg); }
+  }
+  .mugwort {
+    display: inline-block;
+    animation: sway 3s ease-in-out infinite;
+    transform-origin: top center;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-band"></div>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+
+  <!-- 左側竹葉 -->
+  <svg class="bamboo-left" viewBox="0 0 160 600" xmlns="http://www.w3.org/2000/svg">
+    <line x1="60" y1="0" x2="60" y2="600" stroke="#52a07a" stroke-width="8"/>
+    <line x1="95" y1="0" x2="95" y2="600" stroke="#52a07a" stroke-width="5" opacity=".6"/>
+    <!-- 竹節 -->
+    <rect x="52" y="80"  width="16" height="5" rx="2" fill="#2d6a4f"/>
+    <rect x="52" y="200" width="16" height="5" rx="2" fill="#2d6a4f"/>
+    <rect x="52" y="320" width="16" height="5" rx="2" fill="#2d6a4f"/>
+    <rect x="52" y="440" width="16" height="5" rx="2" fill="#2d6a4f"/>
+    <rect x="88" y="140" width="12" height="4" rx="2" fill="#2d6a4f"/>
+    <rect x="88" y="280" width="12" height="4" rx="2" fill="#2d6a4f"/>
+    <rect x="88" y="420" width="12" height="4" rx="2" fill="#2d6a4f"/>
+    <!-- 竹葉 -->
+    <ellipse cx="60" cy="100" rx="22" ry="7" fill="#52a07a" transform="rotate(-35 60 100)"/>
+    <ellipse cx="60" cy="100" rx="20" ry="6" fill="#52a07a" transform="rotate(20 60 100)"/>
+    <ellipse cx="60" cy="220" rx="22" ry="7" fill="#52a07a" transform="rotate(-40 60 220)"/>
+    <ellipse cx="60" cy="220" rx="18" ry="6" fill="#52a07a" transform="rotate(15 60 220)"/>
+    <ellipse cx="60" cy="340" rx="20" ry="7" fill="#52a07a" transform="rotate(-30 60 340)"/>
+    <ellipse cx="60" cy="460" rx="22" ry="7" fill="#52a07a" transform="rotate(-45 60 460)"/>
+    <ellipse cx="95" cy="160" rx="18" ry="6" fill="#52a07a" transform="rotate(-38 95 160)"/>
+    <ellipse cx="95" cy="300" rx="20" ry="6" fill="#52a07a" transform="rotate(25 95 300)"/>
+    <ellipse cx="95" cy="440" rx="18" ry="6" fill="#52a07a" transform="rotate(-33 95 440)"/>
+  </svg>
+
+  <svg class="bamboo-right" viewBox="0 0 160 600" xmlns="http://www.w3.org/2000/svg">
+    <line x1="60" y1="0" x2="60" y2="600" stroke="#52a07a" stroke-width="8"/>
+    <line x1="95" y1="0" x2="95" y2="600" stroke="#52a07a" stroke-width="5" opacity=".6"/>
+    <rect x="52" y="80"  width="16" height="5" rx="2" fill="#2d6a4f"/>
+    <rect x="52" y="200" width="16" height="5" rx="2" fill="#2d6a4f"/>
+    <rect x="52" y="320" width="16" height="5" rx="2" fill="#2d6a4f"/>
+    <rect x="52" y="440" width="16" height="5" rx="2" fill="#2d6a4f"/>
+    <rect x="88" y="140" width="12" height="4" rx="2" fill="#2d6a4f"/>
+    <rect x="88" y="280" width="12" height="4" rx="2" fill="#2d6a4f"/>
+    <rect x="88" y="420" width="12" height="4" rx="2" fill="#2d6a4f"/>
+    <ellipse cx="60" cy="100" rx="22" ry="7" fill="#52a07a" transform="rotate(-35 60 100)"/>
+    <ellipse cx="60" cy="100" rx="20" ry="6" fill="#52a07a" transform="rotate(20 60 100)"/>
+    <ellipse cx="60" cy="220" rx="22" ry="7" fill="#52a07a" transform="rotate(-40 60 220)"/>
+    <ellipse cx="60" cy="340" rx="20" ry="7" fill="#52a07a" transform="rotate(-30 60 340)"/>
+    <ellipse cx="60" cy="460" rx="22" ry="7" fill="#52a07a" transform="rotate(-45 60 460)"/>
+    <ellipse cx="95" cy="160" rx="18" ry="6" fill="#52a07a" transform="rotate(-38 95 160)"/>
+    <ellipse cx="95" cy="300" rx="20" ry="6" fill="#52a07a" transform="rotate(25 95 300)"/>
+  </svg>
+
+  <div style="position:relative; z-index:1;">
+    <div class="hero-badge">端午佳節・集團介紹</div>
+
+    <!-- 艾草掛飾 -->
+    <div style="margin-bottom:16px;">
+      <span class="mugwort">
+        <svg width="40" height="56" viewBox="0 0 40 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="20" y1="0" x2="20" y2="56" stroke="#c9952a" stroke-width="2"/>
+          <ellipse cx="20" cy="18" rx="10" ry="4" fill="#52a07a" transform="rotate(-30 20 18)"/>
+          <ellipse cx="20" cy="18" rx="9"  ry="4" fill="#52a07a" transform="rotate(30 20 18)"/>
+          <ellipse cx="20" cy="32" rx="11" ry="4" fill="#2d6a4f" transform="rotate(-25 20 32)"/>
+          <ellipse cx="20" cy="32" rx="10" ry="4" fill="#2d6a4f" transform="rotate(25 20 32)"/>
+          <circle cx="20" cy="52" r="4" fill="#c9952a"/>
+          <polygon points="20,46 23,54 17,54" fill="#c9952a"/>
+        </svg>
+      </span>
+    </div>
+
+    <h1>易達通<span>網路通訊</span>集團</h1>
+
+    <div class="hero-divider">
+      <div class="hero-divider-line"></div>
+      <span class="hero-divider-icon">◈</span>
+      <div class="hero-divider-line"></div>
+    </div>
+
+    <p class="hero-tagline">協助企業海外佈局好夥伴</p>
+
+    <!-- 粽子裝飾 -->
+    <svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:.85">
+      <polygon points="26,4 48,18 48,34 26,48 4,34 4,18" fill="#1b3d2a" stroke="#c9952a" stroke-width="1.5"/>
+      <polygon points="26,10 42,21 42,31 26,42 10,31 10,21" fill="#2d6a4f"/>
+      <line x1="26" y1="4" x2="26" y2="0" stroke="#c9952a" stroke-width="2"/>
+      <circle cx="26" cy="26" r="5" fill="#c9952a" opacity=".7"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══════════ 節氣帶 ══════════ -->
+<div class="festival-strip">
+  ◆ &nbsp; 五月五日端午節快樂 &nbsp; ◆ &nbsp; 艾草香飄四海 &nbsp; ◆ &nbsp; 龍舟競渡奮勇向前 &nbsp; ◆
+</div>
+
+<!-- ══════════ 核心業務 ══════════ -->
+<section class="section">
+  <div class="section-header">
+    <h2>三大核心業務</h2>
+    <p class="subtitle">三棟基石，支撐企業跨國成長</p>
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-dot"></div>
+      <div class="ornament-line"></div>
+    </div>
+  </div>
+
+  <div class="cards">
+
+    <!-- 業務 1 -->
+    <div class="card">
+      <div class="card-num">01</div>
+      <div class="card-icon">
+        <!-- 全球網路圖示 -->
+        <svg viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14" cy="14" r="11" stroke-linecap="round"/>
+          <path d="M14 3 C10 8 10 20 14 25" stroke-linecap="round"/>
+          <path d="M14 3 C18 8 18 20 14 25" stroke-linecap="round"/>
+          <path d="M3 14 H25" stroke-linecap="round"/>
+          <path d="M4 9 H24 M4 19 H24" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>企業跨國網路通訊</h3>
+      <p>提供穩定高速的跨國專線與企業通訊解決方案，無論身處何地，確保企業全球據點間的資料傳輸暢通無阻，助力海外佈局無縫串接。</p>
+    </div>
+
+    <!-- 業務 2 -->
+    <div class="card">
+      <div class="card-num">02</div>
+      <div class="card-icon">
+        <!-- 資安盾牌 + 雲端 -->
+        <svg viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 3 L23 7 V14 C23 19 18 23 14 25 C10 23 5 19 5 14 V7 Z" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9 14 L12 17 L19 11" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3>資安雲端整合</h3>
+      <p>整合先進資訊安全防護與雲端架構，為企業建立多層次資安防線，並提供彈性雲端遷移服務，確保數位資產安全無虞。</p>
+    </div>
+
+    <!-- 業務 3 -->
+    <div class="card">
+      <div class="card-num">03</div>
+      <div class="card-icon">
+        <!-- 工廠/建廠圖示 -->
+        <svg viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="14" width="22" height="11" rx="1" stroke-linejoin="round"/>
+          <path d="M3 14 L8 8 L13 14 L18 8 L23 14" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="11" y="19" width="6" height="6" rx="1"/>
+          <line x1="7" y1="19" x2="7" y2="25" stroke-linecap="round"/>
+          <line x1="21" y1="19" x2="21" y2="25" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>智慧建廠規劃</h3>
+      <p>結合 IoT、AI 與自動化技術，提供從廠區規劃、設備整合到智慧化管理的一站式服務，協助製造業客戶建立高效能的未來工廠。</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ 關於我們 ══════════ -->
+<section class="about-wrap">
+  <div class="about-inner">
+    <div class="about-text">
+      <h2>關於易達通集團</h2>
+      <p>
+        易達通網路通訊集團深耕跨國通訊領域多年，以「穩定、安全、智慧」為核心，
+        協助各產業龍頭企業順利拓展海外市場。我們擁有遍布亞太及歐美的合作夥伴網絡，
+        提供全方位、客製化的數位轉型解決方案。
+      </p>
+      <br>
+      <p>
+        端午時節，如同龍舟競渡般勇往直前——易達通將持續以專業技術與服務，
+        陪伴企業乘風破浪，揚帆全球。
+      </p>
+    </div>
+    <div class="stats">
+      <div class="stat-box">
+        <div class="num">18<span style="font-size:20px">+</span></div>
+        <div class="label">年產業經驗</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">30<span style="font-size:20px">+</span></div>
+        <div class="label">服務國家地區</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">500<span style="font-size:20px">+</span></div>
+        <div class="label">企業客戶</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">99.9<span style="font-size:16px">%</span></div>
+        <div class="label">網路可用率</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA ══════════ -->
+<section class="cta-section">
+  <div style="font-size:32px; margin-bottom:16px;">
+    <!-- 粽子串 -->
+    <svg width="120" height="48" viewBox="0 0 120 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="20" y1="6" x2="20" y2="42" stroke="#c9952a" stroke-width="1.5"/>
+      <polygon points="20,16 32,24 32,32 20,42 8,32 8,24" fill="#1b3d2a" stroke="#c9952a" stroke-width="1"/>
+      <circle cx="20" cy="6" r="4" fill="#a82828"/>
+
+      <line x1="60" y1="2" x2="60" y2="46" stroke="#c9952a" stroke-width="1.5"/>
+      <polygon points="60,12 74,21 74,31 60,44 46,31 46,21" fill="#2d6a4f" stroke="#c9952a" stroke-width="1"/>
+      <circle cx="60" cy="2" r="5" fill="#a82828"/>
+
+      <line x1="100" y1="6" x2="100" y2="42" stroke="#c9952a" stroke-width="1.5"/>
+      <polygon points="100,16 112,24 112,32 100,42 88,32 88,24" fill="#1b3d2a" stroke="#c9952a" stroke-width="1"/>
+      <circle cx="100" cy="6" r="4" fill="#a82828"/>
+
+      <path d="M20 6 Q40 -4 60 2 Q80 -4 100 6" stroke="#c9952a" stroke-width="1.5" fill="none"/>
+    </svg>
+  </div>
+  <h2>攜手易達通，揚帆海外市場</h2>
+  <p>立即聯繫我們的專業顧問，為您的企業量身打造跨國佈局策略</p>
+  <a class="btn" href="mailto:contact@ydtgroup.com.tw">聯繫我們 →</a>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div style="margin-bottom:6px;">
+    <!-- 傳統雲紋邊框 -->
+    <svg width="200" height="12" viewBox="0 0 200 12" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:.5">
+      <path d="M0 6 Q10 1 20 6 Q30 11 40 6 Q50 1 60 6 Q70 11 80 6 Q90 1 100 6 Q110 11 120 6 Q130 1 140 6 Q150 11 160 6 Q170 1 180 6 Q190 11 200 6" stroke="#c9952a" stroke-width="1.5" fill="none"/>
+    </svg>
+  </div>
+  <strong>易達通網路通訊集團</strong><br>
+  協助企業海外佈局好夥伴<br>
+  <span style="font-size:12px; opacity:.6;">© 2025 易達通網路通訊集團 版權所有｜端午快樂，龍騰四海</span>
+</footer>
+
+<div class="bottom-band"></div>
+
+</body>
+</html>
